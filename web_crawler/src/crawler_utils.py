@@ -21,11 +21,24 @@ def extract_article(article_url: str) -> str:
 
 
 def clean_filename(filename: str) -> str:
-    # Remove characters that are illegal on Windows, Mac, and Linux
-    cleaned = re.sub(r'[<>:"/\\|?*]', "", filename)
-    # Remove trailing spaces or periods (not allowed on Windows)
+    if not filename:
+        print("Warning: Received an empty title!")
+        return "default_file"
+
+    # 1. Replace newlines, tabs, and multiple spaces with a single space
+    cleaned = re.sub(r"\s+", " ", str(filename))
+
+    # 2. Remove illegal characters
+    cleaned = re.sub(r'[<>:"/\\|?*]', "", cleaned)
+
+    # 3. Remove leading/trailing spaces and periods
     cleaned = cleaned.strip(" .")
-    return cleaned or "default_file"
+
+    if not cleaned:
+        print(f"Warning: Title became empty after cleaning. Raw title was: {repr(filename)}")
+        return "default_file"
+
+    return cleaned
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
+from pathlib import Path
 from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
-from crawler_utils import extract_article
+from crawler_utils import clean_filename, extract_article
 
 url = "https://www.ptt.cc/bbs/photo/index.html"
 headers = {
@@ -18,7 +19,20 @@ for _ in range(5):
     for title_tag in title_tags:
         title = title_tag.text
         article_url = urljoin(url, title_tag.a.get("href"))
+
+        # 1. Define and create the output folder
+        output_folder = Path("ptt_photo")
+        output_folder.mkdir(parents=True, exist_ok=True)
+
+        # --- Inside your loop ---
         article_text = extract_article(article_url)
+        file_name = clean_filename(title)
+
+        # 2. Combine the folder and filename (adding .txt extension)
+        file_path = output_folder / f"{file_name}.txt"
+
+        # 3. Save the text using UTF-8 (important for Traditional Chinese characters)
+        file_path.write_text(article_text, encoding="utf-8")
         print(title)
         print(article_url)
         print("===")
