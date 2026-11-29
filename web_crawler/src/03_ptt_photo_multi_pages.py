@@ -23,6 +23,10 @@ for _ in range(5):
     # url = urljoin(
     #     url, soup.select('a[class="btn wide"]')[1].get("href")
     # )
+    # url = "https://www.ptt.cc/bbs/photo/index.html"
+    # url = "https://www.ptt.cc"
+    # last_page_url = "/bbs/photo/index1097.html"
+    # url = url + last_page_url
     url = urljoin(
         url, soup.find('a', string="‹ 上頁").get("href")
     )
