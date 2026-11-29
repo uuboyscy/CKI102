@@ -1,3 +1,5 @@
+import re
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -17,7 +19,22 @@ def extract_article(article_url: str) -> str:
 
     return main_contain_tag.text
 
-article_url = "https://www.ptt.cc/bbs/photo/M.1787222525.A.695.html"
-article_text = extract_article(article_url)
-print(article_text)
+
+def clean_filename(filename: str) -> str:
+    # Remove characters that are illegal on Windows, Mac, and Linux
+    cleaned = re.sub(r'[<>:"/\\|?*]', "", filename)
+    # Remove trailing spaces or periods (not allowed on Windows)
+    cleaned = cleaned.strip(" .")
+    return cleaned or "default_file"
+
+
+if __name__ == "__main__":
+    article_url = "https://www.ptt.cc/bbs/photo/M.1787222525.A.695.html"
+    article_text = extract_article(article_url)
+    print(article_text)
+
+
+
+
+
 
