@@ -50,6 +50,27 @@ def hello_get():
         return f"Hello {name}. How old are you?"
     return f"Hello {name}, you are {age} years old."
 
+@app.route("/hello_post", methods=["GET", "POST"])
+def hello_post():
+    html = """
+    <form method="POST">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+    """
+    if request.method == "POST":
+        name = request.form.get("name")
+        password = request.form.get("password")
+        html += f"""
+        Hello {name}. Your password is {password}
+        """
+    return html
+
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5001)
