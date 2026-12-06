@@ -12,3 +12,4 @@
 
 - [2026-11-21｜PyETL：爬蟲入門、HTML 與 HTTP](docs/2026-11-21-pyetl.md)
 - [2026-11-29｜PyETL：爬蟲實作與環境準備](docs/2026-11-29-pyetl.md)
+- [2026-12-06｜Flask：第一個網頁伺服器](docs/2026-12-06-flask.md)
