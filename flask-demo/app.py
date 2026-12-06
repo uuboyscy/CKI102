@@ -12,6 +12,7 @@ def hello():
     <h2> fjdksfhjkds </h2>
     first row<br>
     second row
+    <img src="/static/img/uuboyimage.svg">
     """
 
 @app.route("/greet/<user_name>")
