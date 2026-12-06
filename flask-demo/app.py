@@ -1,7 +1,7 @@
 """
 Flask demo.
 """
-from flask import Flask, request
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -17,6 +17,13 @@ def hello():
 @app.route("/greet/<user_name>")
 def greet(user_name):
     return f"Hello {user_name}!"
+
+@app.route("/greet_tmpl/<user_name>")
+def greet_tmpl(user_name):
+    return render_template(
+        "greet.html",
+        username=user_name,
+    )
 
 # GET /api/emp_info/<int:dep_id>/<str:name>
 @app.route("/api/emp_info/<int:dep_id>/<string:name>")
@@ -70,6 +77,18 @@ def hello_post():
         Hello {name}. Your password is {password}
         """
     return html
+
+@app.route("/hello_post_tmpl", methods=["GET", "POST"])
+def hello_post_tmpl():
+    name = request.form.get("name")
+    password = request.form.get("password")
+
+    return render_template(
+        "hello_post.html",
+        request_method = request.method,
+        name=name,
+        password=password,
+    )
 
 
 if __name__ == "__main__":
