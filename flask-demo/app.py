@@ -1,7 +1,9 @@
 """
 Flask demo.
 """
-from flask import Flask, render_template, request
+from flask import Flask, jsonify, render_template, request
+
+from db_helper import get_all_staff, insert_staff
 
 app = Flask(__name__)
 
@@ -90,6 +92,59 @@ def hello_post_tmpl():
         name=name,
         password=password,
     )
+
+@app.route("/api/get_staff", methods=["GET"])
+def api_get_staff():
+    try:
+        staff_list = get_all_staff()
+        return jsonify({
+            "status": "success",
+            "count": len(staff_list),
+            "data": staff_list
+        }), 200
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        }), 500
+
+@app.route("/api/add_staff", methods=["POST"])
+def api_add_staff():
+    # 1. 取得前端傳來的 JSON 資料
+    data = request.get_json(silent=True)
+    if not data:
+        return jsonify({
+            "status": "error",
+            "message": "請提供有效的 JSON 格式資料 (Content-Type: application/json)"
+        }), 400
+
+    # 2. 驗證資料表中的 NOT NULL 必填欄位
+    required_fields = ["ID", "Name", "DeptId"]
+    missing_fields = [field for field in required_fields if not data.get(field)]
+    if missing_fields:
+        return jsonify({
+            "status": "error",
+            "message": f"缺少必填欄位: {', '.join(missing_fields)}"
+        }), 400
+
+    # 3. 寫入資料庫
+    try:
+        insert_staff(data)
+        return jsonify({
+            "status": "success",
+            "message": "員工資料新增成功",
+            "data": data
+        }), 201
+    except ValueError as ve:
+        return jsonify({
+            "status": "error",
+            "message": str(ve)
+        }), 409  # 409 Conflict 代表資料衝突 (如 ID 重複)
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        }), 500
 
 
 if __name__ == "__main__":
