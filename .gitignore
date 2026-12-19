@@ -1014,3 +1014,5 @@ web_crawler/some_folder/res_gossiping/\[爆卦] 花敬群_有人把我沒說過�
 web_crawler/some_folder/res_gossiping/\[爆卦] 解放軍_台灣地區不要干擾我正常行動！.txt
 web_crawler/screenshots/wikipedia_taipei_101.png
 web_crawler/thsrc_api.json
+web_crawler/src/__pycache__/05_newmobilelife.cpython-314.pyc
+web_crawler/src/__pycache__/crawler_utils.cpython-314.pyc
