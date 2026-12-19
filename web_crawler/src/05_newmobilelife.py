@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-from src.crawler_utils import clean_filename
+from crawler_utils import clean_filename
 
 SITE_URL = "https://www.newmobilelife.com/"
 API_URL = urljoin(SITE_URL, "wp-json/csco/v1/more-posts")
